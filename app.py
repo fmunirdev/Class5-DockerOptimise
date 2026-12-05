@@ -1,12 +1,9 @@
 import os
 
-from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template
 import mysql.connector
 from mysql.connector import Error
 
-
-load_dotenv()
 
 app = Flask(__name__)
 
