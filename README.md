@@ -173,13 +173,14 @@ an HTTPS reverse proxy.
 
 ## Run with Docker
 
-Build the image:
+Build the multi-stage production image:
 
 ```bash
 docker build -t flask-mysql-app .
 ```
 
-Run the container, passing the MySQL settings from your `.env` file:
+The container runs Gunicorn as a non-root user and checks the application
+endpoint for health. Run it with the MySQL settings from your `.env` file:
 
 ```bash
 docker run --rm --env-file .env -p 5000:5000 flask-mysql-app
