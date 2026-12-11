@@ -32,7 +32,7 @@ pipeline {
         stage('Build and push Docker image') {
             steps {
                 script {
-                    def imageTag = env.BRANCH_NAME.replaceAll(/[^A-Za-z0-9_.-]/, '-')
+                    def imageTag = env.BRANCH_NAME
                     def image = docker.build("fmunirdev/it-training:${imageTag}")
 
                     docker.withRegistry('https://index.docker.io/v1/', 'it-training-dh-id') {
