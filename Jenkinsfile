@@ -10,9 +10,9 @@ pipeline {
         stage('Test') {
             steps {
                 sh '''
-                    python -m venv .venv
+                    python -m venv --copies .venv
                     . .venv/bin/activate
-                    python -m pip install -r requirements-dev.txt
+                    python -m pip install -r requirements.dev.txt
                     python -m pytest --junitxml=test-results.xml
                 '''
             }
