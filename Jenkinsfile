@@ -9,9 +9,10 @@ pipeline {
         stage('Test') {
             steps {
                 sh '''
-                    python -m pip install --upgrade pip
-                    python -m pip install -r requirements.dev.txt
-                    python -m pytest tests
+                    python -m venv .venv
+                    .venv/bin/python -m pip install --upgrade pip
+                    .venv/bin/python -m pip install -r requirements.dev.txt
+                    .venv/bin/python -m pytest tests
                 '''
             }
         }
