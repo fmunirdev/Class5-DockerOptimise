@@ -7,8 +7,8 @@ pipeline {
                 sh '''
                     python3 -m venv .venv
                     . .venv/bin/activate
-                    python -m pip install --upgrade pip
-                    pip install -r requirements.dev.txt
+                    python3 -m pip3 install --upgrade pip
+                    pip3 install -r requirements.dev.txt
                 '''
             }
         }
@@ -17,7 +17,7 @@ pipeline {
             steps {
                 sh '''
                     . .venv/bin/activate
-                    python -m pytest tests
+                    python3 -m pytest tests
                 '''
             }
         }
