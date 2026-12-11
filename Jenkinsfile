@@ -16,8 +16,6 @@ pipeline {
             }
             steps {
                 sh '''
-                    python -m venv .venv
-                    . .venv/bin/activate
                     python -m pip install -r requirements-dev.txt
                     python -m pytest --junitxml=test-results.xml
                 '''
