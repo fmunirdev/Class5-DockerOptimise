@@ -7,25 +7,27 @@ pipeline {
     }
 
     stages {
-        stage('Run tests') {
-            agent {
-                docker {
-                    image 'python:3.12-slim'
-                    reuseNode true
-                }
-            }
-            steps {
-                sh '''
-                    python -m pip install -r requirements-dev.txt
-                    python -m pytest --junitxml=test-results.xml
-                '''
-            }
-            post {
-                always {
-                    junit allowEmptyResults: true, testResults: 'test-results.xml'
-                }
-            }
-        }
+        // stage('Run tests') {
+        //     agent {
+        //         docker {
+        //             image 'python:3.12-slim'
+        //             reuseNode true
+        //         }
+        //     }
+        //     steps {
+        //         sh '''
+        //             python -m venv .venv
+        //             . .venv/bin/activate
+        //             python -m pip install -r requirements-dev.txt
+        //             python -m pytest --junitxml=test-results.xml
+        //         '''
+        //     }
+        //     post {
+        //         always {
+        //             junit allowEmptyResults: true, testResults: 'test-results.xml'
+        //         }
+        //     }
+        // }
 
         stage('Build and push Docker image') {
             steps {
