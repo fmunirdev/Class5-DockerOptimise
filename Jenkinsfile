@@ -2,6 +2,7 @@ pipeline {
     agent {
         docker {
             image 'python:3.12-slim'
+            reuseNode true
         }
     }
 
@@ -11,8 +12,8 @@ pipeline {
                 sh '''
                     python -m venv .venv
                     . .venv/bin/activate
-                    python -m pip install -r requirements.dev.txt
-                    python -m pytest tests
+                    python -m pip install -r requirements-dev.txt
+                    python -m pytest --junitxml=test-results.xml
                 '''
             }
         }
